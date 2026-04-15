@@ -1,0 +1,52 @@
+@{
+    var currentController = ViewContext.RouteData.Values["controller"]?.ToString() ?? "Home";
+    string activeClass(string controllerName) =>
+        string.Equals(currentController, controllerName, StringComparison.OrdinalIgnoreCase) ? "active" : string.Empty;
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Library System</title>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/app.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/mvc.css" asp-append-version="true" />
+    <link rel="icon" href="data:," />
+</head>
+<body>
+    <div class="page">
+        <header class="app-header">
+            <nav class="navbar navbar-expand-lg app-nav">
+                <div class="container-fluid app-nav-wrap">
+                    <a class="navbar-brand app-brand" asp-controller="Home" asp-action="Index">Library System</a>
+                    <button class="navbar-toggler app-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+                    <div class="collapse navbar-collapse" id="mainNav">
+                        <ul class="navbar-nav ms-auto app-menu">
+                            <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Index">Home</a></li>
+                            <li class="nav-item"><a class="nav-link @activeClass("Books")" asp-controller="Books" asp-action="Index">Books</a></li>
+                            <li class="nav-item"><a class="nav-link @activeClass("Authors")" asp-controller="Authors" asp-action="Index">Authors</a></li>
+                            <li class="nav-item"><a class="nav-link @activeClass("Categories")" asp-controller="Categories" asp-action="Index">Categories</a></li>
+                            <li class="nav-item"><a class="nav-link @activeClass("Members")" asp-controller="Members" asp-action="Index">Members</a></li>
+                            <li class="nav-item"><a class="nav-link @activeClass("Loans")" asp-controller="Loans" asp-action="Index">Loans</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main class="app-main">
+            <article class="content px-3 px-md-4">
+                @RenderBody()
+            </article>
+        </main>
+    </div>
+
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

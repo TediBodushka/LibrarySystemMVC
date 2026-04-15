@@ -1,0 +1,26 @@
+@model BusinessLayer.Member
+@{
+    ViewData["Title"] = "Edit Member";
+}
+
+<div class="module-page">
+    <h2 class="mb-4">Edit Member</h2>
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+                @Html.AntiForgeryToken()
+                <input type="hidden" asp-for="Id" />
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-primary">Update</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+            </form>
+        </div>
+    </div>
+</div>

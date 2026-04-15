@@ -1,0 +1,42 @@
+@model BusinessLayer.Book
+@using BusinessLayer
+@{
+    ViewData["Title"] = "Create Book";
+    var authors = ViewBag.Authors as Microsoft.AspNetCore.Mvc.Rendering.SelectList;
+    var categories = ViewBag.Categories as List<Category> ?? new List<Category>();
+}
+
+<div class="module-page">
+    <h2 class="mb-4">Create Book</h2>
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label asp-for="Title" class="form-label"></label>
+                    <input asp-for="Title" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="Year" class="form-label"></label>
+                    <input asp-for="Year" class="form-control" />
+                </div>
+                <div class="mb-3">
+                    <label asp-for="AuthorId" class="form-label">Author</label>
+                    <select asp-for="AuthorId" class="form-select" asp-items="authors"></select>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label d-block">Categories</label>
+                    @foreach (var category in categories)
+                    {
+                        <div class="form-check form-check-inline">
+                            <input type="checkbox" class="form-check-input" id="cat_@category.Id" name="selectedCategoryIds" value="@category.Id" />
+                            <label class="form-check-label" for="cat_@category.Id">@category.Name</label>
+                        </div>
+                    }
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+            </form>
+        </div>
+    </div>
+</div>

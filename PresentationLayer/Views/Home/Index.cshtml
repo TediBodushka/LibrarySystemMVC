@@ -1,0 +1,67 @@
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="home-page">
+    <section class="quick-actions mb-4">
+        <a class="btn quick-btn" asp-controller="Books" asp-action="Index">
+            <i class="bi bi-journal-plus"></i>
+            Add Book
+        </a>
+        <a class="btn quick-btn" asp-controller="Authors" asp-action="Index">
+            <i class="bi bi-person-plus"></i>
+            Add Author
+        </a>
+        <a class="btn quick-btn" asp-controller="Members" asp-action="Index">
+            <i class="bi bi-people-fill"></i>
+            Add Member
+        </a>
+    </section>
+
+    <section class="dashboard-hero mb-4">
+        <div class="hero-content">
+            <div class="hero-title-wrap">
+                <span class="hero-icon"><i class="bi bi-journal-bookmark-fill"></i></span>
+                <h1 class="hero-title">Library System</h1>
+            </div>
+            <p class="hero-description mb-0">
+                Modern library dashboard for books, people and circulation.
+            </p>
+        </div>
+        <div class="hero-illustration" aria-hidden="true">
+            <i class="bi bi-stack"></i>
+        </div>
+    </section>
+
+    <section class="row g-3 mb-4 stats-row">
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="dash-stat-card stat-books">
+                <div class="stat-icon-wrap"><i class="bi bi-book"></i></div>
+                <div class="stat-label">Books</div>
+                <div class="stat-value">@Model.BooksCount</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="dash-stat-card stat-authors">
+                <div class="stat-icon-wrap"><i class="bi bi-person"></i></div>
+                <div class="stat-label">Authors</div>
+                <div class="stat-value">@Model.AuthorsCount</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="dash-stat-card stat-members">
+                <div class="stat-icon-wrap"><i class="bi bi-people"></i></div>
+                <div class="stat-label">Members</div>
+                <div class="stat-value">@Model.MembersCount</div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-6 col-xl-3">
+            <div class="dash-stat-card stat-loans">
+                <div class="stat-icon-wrap"><i class="bi bi-arrow-left-right"></i></div>
+                <div class="stat-label">Active Loans</div>
+                <div class="stat-value">@Model.LoansCount</div>
+            </div>
+        </div>
+    </section>
+</div>

@@ -1,0 +1,21 @@
+@model BusinessLayer.Category
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="module-page">
+    <h2 class="mb-4">Create Category</h2>
+    <div class="card shadow-sm border-0">
+        <div class="card-body">
+            <form asp-action="Create" method="post">
+                @Html.AntiForgeryToken()
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label"></label>
+                    <input asp-for="Name" class="form-control" />
+                </div>
+                <button type="submit" class="btn btn-primary">Save</button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Back</a>
+            </form>
+        </div>
+    </div>
+</div>
